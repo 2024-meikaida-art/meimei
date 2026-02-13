@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ももにゃんブログ | ガーリーな毎日</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background-color: #fff9fb;
+            color: #5a4a4a;
+        }
+        .shadow-soft { box-shadow: 0 8px 25px rgba(255, 183, 197, 0.2); }
+        .rounded-xl-custom { border-radius: 30px; }
+        
+        /* アニメーション */
+        .fade-in { animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* カスタムおみくじモーダル */
+        #omikuji-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 240, 245, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- ヘッダー -->
+    <header class="p-5 bg-white/90 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center border-b border-pink-50">
+        <h1 class="text-xl font-bold tracking-wider text-[#ffabbf]">🎀 momo_nyan.log</h1>
+        <button onclick="openOmikuji()" class="bg-[#ffabbf] text-white px-6 py-2 rounded-full text-xs font-bold shadow-soft active:scale-95 transition">
+            おみくじ引くにゃん🐾
+        </button>
+    </header>
+
+    <!-- ヒーローエリア -->
+    <section class="p-5 fade-in">
+        <div class="relative overflow-hidden rounded-xl-custom shadow-soft aspect-[4/5] bg-pink-50 border-4 border-white">
+            <!-- [ガーリーな私服を着た色白でサラサラストレートヘアの韓国人風の女の子] -->
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="[メイン：ガーリーな私服のももにゃん]" class="w-full h-full object-cover">
+            <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-[#ffabbf]/90 to-transparent text-white">
+                <p class="text-2xl font-bold mb-1">Sweet Life 🎀</p>
+                <p class="text-sm opacity-90">大好きなリボンに囲まれて幸せだにゃん🐾</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SNSリンク -->
+    <section class="px-5 py-2 flex justify-between gap-4 overflow-x-auto">
+        <a href="#" class="flex-1 min-w-[75px] bg-white p-4 rounded-3xl flex flex-col items-center gap-2 shadow-sm border border-pink-50">
+            <span class="text-2xl">📸</span>
+            <span class="text-[10px] font-bold text-pink-300">Insta</span>
+        </a>
+        <a href="#" class="flex-1 min-w-[75px] bg-white p-4 rounded-3xl flex flex-col items-center gap-2 shadow-sm border border-pink-50">
+            <span class="text-2xl">🧸</span>
+            <span class="text-[10px] font-bold text-pink-300">TikTok</span>
+        </a>
+        <a href="#" class="flex-1 min-w-[75px] bg-white p-4 rounded-3xl flex flex-col items-center gap-2 shadow-sm border border-pink-50">
+            <span class="text-2xl">🏫</span>
+            <span class="text-[10px] font-bold text-pink-300">School</span>
+        </a>
+    </section>
+
+    <!-- 最新ブログ -->
+    <section class="p-5">
+        <div class="flex justify-between items-end mb-5">
+            <h2 class="text-lg font-bold text-[#ffabbf]">ももにゃん日記 🐾</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-5">
+            <!-- 記事1 -->
+            <div class="bg-white rounded-3xl shadow-sm overflow-hidden flex border border-pink-50">
+                <div class="w-1/3 aspect-square">
+                    <!-- [白いブラウスを着て微笑む韓国人風の女の子の自撮り] -->
+                    <img src="https://images.unsplash.com/photo-1517677129300-07b130802f46?auto=format&fit=crop&w=400&q=60" alt="[自撮り：新作ブラウス]" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 w-2/3 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[9px] bg-pink-50 text-[#ffabbf] px-3 py-1 rounded-full font-bold uppercase">Fashion</span>
+                        <h3 class="text-sm font-bold mt-2 text-gray-700 leading-relaxed">一目惚れしたリボンブラウス🎀 これで登校するの楽しみ！</h3>
+                    </div>
+                    <p class="text-[10px] text-pink-200">2024.05.20</p>
+                </div>
+            </div>
+
+            <!-- 記事2 -->
+            <div class="bg-white rounded-3xl shadow-sm overflow-hidden flex border border-pink-50">
+                <div class="w-1/3 aspect-square">
+                    <!-- [ガーリーなコーデで横を向いている韓国人風の女の子] -->
+                    <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=400&q=60" alt="[お出かけ：カフェ巡り]" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 w-2/3 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[9px] bg-pink-50 text-[#ffabbf] px-3 py-1 rounded-full font-bold uppercase">Cafe</span>
+                        <h3 class="text-sm font-bold mt-2 text-gray-700 leading-relaxed">放課後にいちごパフェ食べたよ🍓 甘くて幸せにゃん...</h3>
+                    </div>
+                    <p class="text-[10px] text-pink-200">2024.05.19</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- プロフィール -->
+    <section class="p-5">
+        <div class="bg-white p-10 rounded-xl-custom text-center shadow-soft border-2 border-white">
+            <div class="w-28 h-28 mx-auto mb-5 relative">
+                 <div class="w-full h-full rounded-full overflow-hidden border-4 border-pink-100 p-1">
+                     <!-- [韓国人風ガーリーな女の子のプロフィールアイコン] -->
+                     <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=200&q=80" alt="[ももにゃんプロフィール]" class="w-full h-full object-cover rounded-full">
+                 </div>
+                 <div class="absolute -bottom-1 -right-1 bg-[#ffabbf] text-white text-xs p-2 rounded-full shadow-lg">🐾</div>
+            </div>
+            <h3 class="font-bold text-xl text-gray-700">ももにゃん🐾</h3>
+            <p class="text-xs text-pink-300 mt-3 leading-relaxed px-2">
+                韓国系ガーリーが大好きな現役JKです🎀<br>サラサラヘアと美白ケアを頑張ってるよ！<br>みんなとハッピーを共有したいだにゃん🧸💕
+            </p>
+        </div>
+    </section>
+
+    <!-- ナビゲーション -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-pink-50 h-20 flex items-center justify-around px-4 shadow-lg z-40">
+        <a href="#" class="flex flex-col items-center gap-1 text-[#ffabbf]">
+            <span class="text-2xl">🏠</span>
+            <span class="text-[9px] font-bold">HOME</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-pink-100">
+            <span class="text-2xl">👗</span>
+            <span class="text-[9px] font-bold">STYLE</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-pink-100">
+            <span class="text-2xl">🎀</span>
+            <span class="text-[9px] font-bold">DIARY</span>
+        </a>
+    </nav>
+
+    <!-- おみくじモーダル -->
+    <div id="omikuji-modal" onclick="closeOmikuji()">
+        <div class="bg-white p-8 rounded-xl-custom w-[85%] max-w-xs text-center shadow-2xl relative border-4 border-pink-50" onclick="event.stopPropagation()">
+            <h2 class="text-xl font-bold text-[#ffabbf] mb-8">今日のももにゃん占い🐾</h2>
+            <div id="omikuji-result" class="hidden fade-in">
+                <div class="rounded-3xl overflow-hidden mb-6 aspect-square shadow-md border-4 border-white">
+                    <img id="omikuji-img" src="" alt="[占い結果の自撮り]" class="w-full h-full object-cover">
+                </div>
+                <p id="omikuji-luck" class="text-2xl font-bold text-[#ffabbf] mb-2"></p>
+                <p id="omikuji-msg" class="text-xs text-gray-400 leading-relaxed"></p>
+            </div>
+            <div id="omikuji-box" class="cursor-pointer py-10" onclick="shakeOmikuji()">
+                <div class="text-6xl animate-bounce">🎁</div>
+                <p class="mt-8 text-xs font-bold text-[#ffabbf] tracking-widest">ここをタップしてにゃん！</p>
+            </div>
+            <button onclick="closeOmikuji()" class="mt-10 text-[10px] text-pink-200 font-bold tracking-tighter hover:text-pink-400 transition italic">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        // 韓国人風・ガーリーなイメージで画像と運勢メッセージを統一
+        const omikujiData = [
+            {
+                luck: "超ハッピーだにゃん！✨",
+                msg: "今日は最高に可愛い自分になれる日！リボンをつけてお出かけしてね🎀",
+                img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                luck: "ラッキーリボン！🎀",
+                msg: "笑顔が一番の魔法だにゃん🐾 放課後にいいことがあるかも！",
+                img: "https://images.unsplash.com/photo-1517677129300-07b130802f46?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                luck: "ベリーハッピー！🍓",
+                msg: "甘いスイーツを食べると運気アップ！いちご飴がおすすめだにゃん♪",
+                img: "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+
+        function openOmikuji() {
+            document.getElementById('omikuji-modal').style.display = 'flex';
+            document.getElementById('omikuji-result').classList.add('hidden');
+            document.getElementById('omikuji-box').classList.remove('hidden');
+        }
+
+        function closeOmikuji() {
+            document.getElementById('omikuji-modal').style.display = 'none';
+        }
+
+        function shakeOmikuji() {
+            const result = omikujiData[Math.floor(Math.random() * omikujiData.length)];
+            
+            document.getElementById('omikuji-box').classList.add('hidden');
+            document.getElementById('omikuji-result').classList.remove('hidden');
+            
+            document.getElementById('omikuji-luck').innerText = result.luck;
+            document.getElementById('omikuji-msg').innerText = result.msg;
+            document.getElementById('omikuji-img').src = result.img;
+        }
+    </script>
+</body>
+</html>
